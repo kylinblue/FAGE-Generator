@@ -161,37 +161,7 @@
       </el-select>
 
       <!-- Selected Talents Table -->
-      <el-table
-        v-if="selectedTalents.length > 0"
-        :data="selectedTalents"
-        class="table-min-height"
-        style="width: 100%"
-        stripe
-        border
-      >
-        <el-table-column prop="Name" label="Name" width="200" />
-        <el-table-column label="Degree" width="120">
-          <template #default="scope">
-            <el-tag
-              :type="(scope.row.DegreeLong || scope.row.Degree) === 'Novice' || scope.row.Degree === 1 ? 'primary' :
-                     (scope.row.DegreeLong || scope.row.Degree) === 'Expert' || scope.row.Degree === 2 ? 'warning' : 'danger'"
-              size="small"
-            >
-              {{ scope.row.DegreeLong || scope.row.Degree }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="Requirements" width="200">
-          <template #default="scope">
-            <span v-html="scope.row.Requirements"></span>
-          </template>
-        </el-table-column>
-        <el-table-column label="Effect" min-width="300">
-          <template #default="scope">
-            <span v-html="scope.row.Effect"></span>
-          </template>
-        </el-table-column>
-      </el-table>
+      <TalentTable v-if="selectedTalents.length" :key="'talents-' + character.id" :rows="selectedTalents" />
 
       <el-empty
         v-else
@@ -229,37 +199,7 @@
       </el-select>
 
       <!-- Selected Specializations Table -->
-      <el-table
-        v-if="selectedSpecializations.length > 0"
-        :data="selectedSpecializations"
-        class="table-min-height"
-        style="width: 100%"
-        stripe
-        border
-      >
-        <el-table-column prop="Name" label="Name" width="200" />
-        <el-table-column label="Degree" width="120">
-          <template #default="scope">
-            <el-tag
-              :type="(scope.row.DegreeLong || scope.row.Degree) === 'Novice' || scope.row.Degree === 1 ? 'primary' :
-                     (scope.row.DegreeLong || scope.row.Degree) === 'Expert' || scope.row.Degree === 2 ? 'warning' : 'danger'"
-              size="small"
-            >
-              {{ scope.row.DegreeLong || scope.row.Degree }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column label="Requirements" width="200">
-          <template #default="scope">
-            <span v-html="scope.row.Requirements"></span>
-          </template>
-        </el-table-column>
-        <el-table-column label="Effect" min-width="300">
-          <template #default="scope">
-            <span v-html="scope.row.Effect || scope.row.Description"></span>
-          </template>
-        </el-table-column>
-      </el-table>
+      <TalentTable v-if="selectedSpecializations.length" :key="'specs-' + character.id" :rows="selectedSpecializations" />
 
       <el-empty
         v-else
@@ -470,6 +410,7 @@ import { ElMessage, ElMessageBox, ElNotification, ElTag } from 'element-plus'
 import { useCharacterStore } from '../stores/character'
 import { useDataStore } from '../stores/data'
 import { useUIStore } from '../stores/ui'
+import TalentTable from '../components/TalentTable.vue'
 import ArmorSelect from '../components/ArmorSelect.vue'
 import PhotoUpload from '../components/PhotoUpload.vue'
 import { resolveDamageExtras } from '../utils/calculations'

@@ -21,6 +21,12 @@ A desktop application for creating and managing Fantasy AGE (FAGE) tabletop RPG 
 - **Talents & Specializations** — class-based filtering
 - **Level-Up Tables** — progression tracking by class
 
+## What's new in 0.10.2
+
+The sidebar now shows movement distances for the current character. Edit **Speed** on the Main tab or load another character to update all three distances. Move equals Speed, Charge is half Speed rounded up, and Run is twice Speed. For example, Speed 11 gives Move 11, Charge 6, and Run 22, matching the PDF.
+
+In **Talents** and **Specializations**, click the arrow beside a name to shrink the row to one line. Click the arrow again to read the full text, or use **Collapse all** and **Expand all** in the Name column to toggle the whole table.
+
 ## Quick Start
 
 The easiest way to run FAGE is the prebuilt Windows executable — no Python, Node, or setup required.
@@ -72,7 +78,7 @@ Trait,Lucky,Reroll one failed test per session
 Want to run from source or contribute? You'll need **Python 3.11+** and **Node.js 20+**.
 
 ```bat
-git clone <repository-url>
+git clone https://github.com/kylinblue/FAGE-Generator.git
 cd FAGE-Generator
 
 setup.bat        :: one-time: creates the Python venv and installs all dependencies
@@ -84,6 +90,15 @@ are the macOS/Linux equivalents.)
 
 See **[DEVELOPMENT.md](DEVELOPMENT.md)** for architecture, code structure, testing, and the
 PyInstaller build that produces `FAGE.exe`.
+
+To run the movement tests and build the frontend with Node.js 24, start in the repository root.
+
+```bat
+cd frontend
+npm ci
+npm test
+npm run build
+```
 
 ## Technology Stack
 
@@ -129,5 +144,5 @@ This project is for personal use. Fantasy AGE is a trademark of Green Ronin Publ
 
 ---
 
-**Version**: 0.10.1
-**Last Updated**: 2026-06-23
+**Version**: 0.10.2
+**Last Updated**: 2026-12-29

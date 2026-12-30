@@ -123,38 +123,9 @@
     <div class="sidebar-section">
       <h3 class="section-title">Movement</h3>
       <div class="movement-row">
-        <div class="movement-stat">
-          <label>Move</label>
-          <el-input-number
-            v-model="movementMove"
-            :min="0"
-            :step="1"
-            size="small"
-            controls-position="right"
-            style="width: 100%"
-          />
-        </div>
-        <div class="movement-stat">
-          <label>Charge</label>
-          <el-input-number
-            v-model="movementCharge"
-            :min="0"
-            :step="1"
-            size="small"
-            controls-position="right"
-            style="width: 100%"
-          />
-        </div>
-        <div class="movement-stat">
-          <label>Run</label>
-          <el-input-number
-            v-model="movementRun"
-            :min="0"
-            :step="1"
-            size="small"
-            controls-position="right"
-            style="width: 100%"
-          />
+        <div v-for="(distance, action) in movement" :key="action" class="movement-stat">
+          <label :for="'movement-' + action">{{ action }}</label>
+          <output :id="'movement-' + action">{{ distance }}</output>
         </div>
       </div>
     </div>
@@ -335,6 +306,7 @@
 
 <script setup>
 import { ref, computed, onMounted, h } from 'vue'
+import { useMovement } from '../composables/useMovement.js'
 import { useCharacterStore } from '../stores/character'
 import { useDataStore } from '../stores/data'
 import { useRollHistoryStore, diceWithVariants } from '../stores/rollHistory'
@@ -441,10 +413,7 @@ const armorPenalty = computed({
   }
 })
 
-// Movement values (defaults as specified)
-const movementMove = ref(10)
-const movementCharge = ref(5)
-const movementRun = ref(20)
+const movement = useMovement(character)
 
 // Dice roll state (notification instead of dialog)
 const lastRoll = ref(null)
@@ -804,6 +773,11 @@ html.dark .combat-option-label {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.movement-stat output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .movement-stat label {
